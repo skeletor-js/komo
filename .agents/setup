@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+# Match CI: newer Node globals shadow the DOM storage used by Vitest.
+if [[ $(node -p 'process.versions.node.split(".")[0]') != 24 ]]; then
+  time npm install --global --prefix "$HOME/.local" --no-audit --no-fund node-linux-x64@24
+  hash -r
+fi
+time pnpm install --frozen-lockfile
